@@ -1,0 +1,1230 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoViva Sustentabilidade | Gestão e Destinação de Resíduos Sólidos</title>
+    <!-- Carregando Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carregando Fontes Google: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Configuração personalizada de cores e fontes -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: '#143627',
+                        emeraldEco: '#1e563c',
+                        mint: '#eaf4ee',
+                        vibrant: '#2ecc71',
+                        eco: {
+                            50: '#eaf4ee',
+                            100: '#d5eadc',
+                            200: '#add5bb',
+                            300: '#7bbd94',
+                            400: '#49a36d',
+                            500: '#2ecc71',
+                            600: '#1e563c',
+                            700: '#194933',
+                            800: '#143627',
+                            900: '#0d261b',
+                            950: '#071710',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Animações suaves de entrada ao rolar a página */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .zoom-img {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .zoom-img {
+            transform: scale(1.07);
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-[#2ecc71] selection:text-[#143627]">
+
+    <!-- ================= NAVBAR FIXA ================= -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-[#eaf4ee] shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logotipo EcoViva -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#2ecc71] to-[#143627] flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2l4 -4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-[#143627] block leading-none">Eco<span class="text-[#2ecc71]">Viva</span></span>
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-[#1e563c]">Sustentabilidade</span>
+                    </div>
+                </a>
+
+                <!-- Links Desktop -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700">
+                    <a href="#quem-somos" class="hover:text-[#1e563c] transition-colors">Quem Somos</a>
+                    <a href="#servicos" class="hover:text-[#1e563c] transition-colors">Nossos Serviços</a>
+                    <a href="#sustentabilidade" class="hover:text-[#1e563c] transition-colors">Sustentabilidade</a>
+                    <a href="#processo" class="hover:text-[#1e563c] transition-colors">Processo</a>
+                    <a href="#gramacho" class="text-[#143627] font-bold hover:text-[#2ecc71] flex items-center gap-1.5 transition-colors">
+                        <span class="w-2 h-2 rounded-full bg-[#2ecc71] animate-pulse"></span>
+                        Projeto Gramacho
+                    </a>
+                    <a href="#galeria" class="hover:text-[#1e563c] transition-colors">Galeria</a>
+                </nav>
+
+                <!-- Botão CTA & Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#contato" class="hidden sm:inline-flex items-center gap-2 bg-[#143627] hover:bg-[#1e563c] text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md transition-all hover:-translate-y-0.5">
+                        Solicitar Coleta
+                        <svg class="w-4 h-4 text-[#2ecc71]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Abrir Menu" class="lg:hidden p-2.5 rounded-xl text-[#143627] hover:bg-[#eaf4ee] transition-colors">
+                        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-[#eaf4ee] px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#quem-somos" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-[#eaf4ee] font-medium">Quem Somos</a>
+            <a href="#servicos" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-[#eaf4ee] font-medium">Nossos Serviços</a>
+            <a href="#sustentabilidade" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-[#eaf4ee] font-medium">Sustentabilidade</a>
+            <a href="#processo" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-[#eaf4ee] font-medium">Como Funciona</a>
+            <a href="#gramacho" class="mobile-link block px-4 py-3 rounded-xl bg-[#eaf4ee] text-[#143627] font-bold">Projeto Gramacho Sustentável</a>
+            <a href="#galeria" class="mobile-link block px-4 py-3 rounded-xl text-slate-700 hover:bg-[#eaf4ee] font-medium">Galeria Visual</a>
+            <div class="pt-2">
+                <a href="#contato" class="mobile-link block text-center w-full bg-[#143627] text-white font-semibold py-3 rounded-xl shadow">Solicitar Orçamento</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION COM FOTO PANORÂMICA DE FLORESTA + CARD COM FOTO ================= -->
+    <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden text-white">
+        <!-- Imagem de Fundo Panorâmica (Floresta Verde Exuberante) -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=80"
+                 alt="Floresta verde exuberante representando preservação ambiental"
+                 onerror="this.onerror=null;this.src='https://placehold.co/1800x1000/143627/eaf4ee?text=EcoViva+Sustentabilidade';"
+                 class="w-full h-full object-cover object-center">
+            <!-- Overlay escuro elegante em verde floresta para leitura cristalina -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#143627]/95 via-[#143627]/85 to-[#1e563c]/75"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Texto Hero -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-[#2ecc71]/40 text-[#eaf4ee] text-xs sm:text-sm font-semibold">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#2ecc71]"></span>
+                        Gestão e Destinação de Resíduos Sólidos
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+                        EcoViva <span class="text-[#2ecc71]">Sustentabilidade</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-[#eaf4ee]/95 leading-relaxed max-w-2xl">
+                        Soluções completas em gestão terceirizada de resíduos sólidos para grandes empresas, indústrias, centros comerciais e estabelecimentos de grande porte.
+                    </p>
+
+                    <blockquote class="p-5 rounded-2xl bg-[#143627]/80 border-l-4 border-[#2ecc71] backdrop-blur-md max-w-xl shadow-lg">
+                        <p class="font-display text-lg sm:text-xl font-bold text-white italic">
+                            “O que seria lixo pode se transformar em um novo começo.”
+                        </p>
+                    </blockquote>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#contato" class="inline-flex items-center justify-center gap-2 bg-[#2ecc71] hover:bg-[#27ae60] text-[#143627] font-extrabold px-7 py-4 rounded-2xl shadow-lg transition-all hover:-translate-y-0.5">
+                            Agendar Coleta Empresarial
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                            </svg>
+                        </a>
+                        <a href="#gramacho" class="inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30 font-semibold px-6 py-4 rounded-2xl transition-all">
+                            Projeto Gramacho Sustentável
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card Flutuante com Fotografia Real de Reciclagem / Economia Circular -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-2xl border border-white/20 text-slate-800 group">
+                        <div class="relative h-60 sm:h-64 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1000&q=80"
+                                 alt="Materiais recicláveis separados em processo de economia circular"
+                                 data-caption="Economia Circular: Separação e reaproveitamento de materiais recicláveis na EcoViva."
+                                 onerror="this.onerror=null;this.src='https://placehold.co/1000x600/1e563c/ffffff?text=Economia+Circular+EcoViva';"
+                                 class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                            <div class="absolute top-4 left-4 bg-[#143627]/90 backdrop-blur-sm text-white text-xs font-bold px-3.5 py-1.5 rounded-full">
+                                Economia Circular Ativa
+                            </div>
+                        </div>
+                        <div class="p-6 sm:p-7 space-y-4">
+                            <h2 class="font-display text-xl font-extrabold text-[#143627]">
+                                Ciclo Completo de Gestão Ambiental
+                            </h2>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Da coleta nas docas da sua empresa até a triagem técnica e o encaminhamento certificado para indústrias recicladoras e cooperativas locais.
+                            </p>
+                            <div class="grid grid-cols-3 gap-3 pt-2 border-t border-slate-100 text-center">
+                                <div class="p-2.5 rounded-xl bg-[#eaf4ee]">
+                                    <span class="block font-display font-extrabold text-[#143627] text-sm">Coleta</span>
+                                    <span class="text-[11px] text-[#1e563c]">Programada</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-[#eaf4ee]">
+                                    <span class="block font-display font-extrabold text-[#143627] text-sm">Triagem</span>
+                                    <span class="text-[11px] text-[#1e563c]">Especializada</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-[#eaf4ee]">
+                                    <span class="block font-display font-extrabold text-[#143627] text-sm">Destino</span>
+                                    <span class="text-[11px] text-[#1e563c]">100% Seguro</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= QUEM SOMOS (GALERIA ASSIMÉTRICA DE 2 FOTOS) ================= -->
+    <section id="quem-somos" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Galeria Assimétrica de 2 Fotos Reais -->
+                <div class="lg:col-span-6 grid grid-cols-12 gap-4 items-center reveal">
+                    <div class="col-span-7 space-y-4">
+                        <div class="rounded-3xl overflow-hidden shadow-lg border border-[#eaf4ee] group">
+                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80"
+                                 alt="Mãos segurando planta jovem simbolizando cuidado ambiental corporativo"
+                                 data-caption="Compromisso Ambiental: Preservação de recursos naturais através da gestão responsável."
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x900/1e563c/ffffff?text=Gestao+Ambiental';"
+                                 class="lightbox-trigger cursor-pointer w-full h-72 sm:h-80 object-cover zoom-img">
+                        </div>
+                        <div class="p-5 rounded-2xl bg-[#143627] text-white shadow-md">
+                            <p class="font-display font-bold text-lg text-[#2ecc71]">Foco em Grandes Geradores</p>
+                            <p class="text-xs text-[#eaf4ee]/90 mt-1">Indústrias, centros comerciais, condomínios logísticos e grandes empresas.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-span-5 space-y-4 pt-8">
+                        <div class="rounded-3xl overflow-hidden shadow-lg border border-[#eaf4ee] group">
+                            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80"
+                                 alt="Centro logístico moderno e operações sustentáveis"
+                                 data-caption="Logística Sustentável: Operações estruturadas para indústrias e grandes centros comerciais."
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x800/143627/eaf4ee?text=Logistica+Verde';"
+                                 class="lightbox-trigger cursor-pointer w-full h-80 sm:h-96 object-cover zoom-img">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Texto Institucional Quem Somos -->
+                <div class="lg:col-span-6 space-y-6 reveal">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-[#eaf4ee] text-[#1e563c] font-bold text-xs uppercase tracking-wider">
+                        Quem Somos
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#143627] leading-tight">
+                        Inteligência operacional na gestão e destinação de resíduos sólidos
+                    </h2>
+                    <p class="text-slate-600 text-lg leading-relaxed">
+                        A <strong>EcoViva</strong> é uma empresa terceirizada especializada em prestar serviços completos de gestão de resíduos para grandes empresas, indústrias, centros comerciais e estabelecimentos de grande porte.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        Nosso trabalho consiste em realizar a coleta dos resíduos produzidos por essas organizações, transportar os materiais com segurança até nossa unidade, executar a triagem técnica, separar os materiais recicláveis (papel, plástico, vidro e metal) e encaminhá-los para o processo de reciclagem ou para empresas especializadas.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-[#eaf4ee]/70 border border-[#eaf4ee]">
+                            <span class="w-8 h-8 rounded-xl bg-[#1e563c] text-white flex items-center justify-center shrink-0 font-bold">✓</span>
+                            <div>
+                                <h3 class="font-display font-bold text-[#143627] text-sm">Operação Terceirizada</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Sua equipe foca no negócio enquanto cuidamos de todo o fluxo de resíduos.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-4 rounded-2xl bg-[#eaf4ee]/70 border border-[#eaf4ee]">
+                            <span class="w-8 h-8 rounded-xl bg-[#1e563c] text-white flex items-center justify-center shrink-0 font-bold">✓</span>
+                            <div>
+                                <h3 class="font-display font-bold text-[#143627] text-sm">Destinação Certificada</h3>
+                                <p class="text-xs text-slate-600 mt-0.5">Conformidade ambiental total para recicláveis e rejeitos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= O PROBLEMA VS. NOSSA SOLUÇÃO (CARDS COM FOTOS CONTRASTANTES) ================= -->
+    <section class="py-20 lg:py-28 bg-[#eaf4ee]/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+                <span class="text-[#1e563c] font-bold text-sm uppercase tracking-wider">Diagnóstico & Transformação</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#143627] mt-2">
+                    O Problema Identificado vs. Nossa Solução
+                </h2>
+                <p class="mt-4 text-slate-600 text-lg">
+                    Superamos os gargalos do descarte misturado convertendo passivos ambientais em matérias-primas reaproveitáveis.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+                <!-- Card 1: O Problema Identificado (com foto contrastante de acúmulo de resíduos) -->
+                <div class="reveal bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-md flex flex-col group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=1000&q=80"
+                             alt="Acúmulo de resíduos misturados sem separação adequada"
+                             data-caption="O Problema: Descarte incorreto e mistura de resíduos aumentam o volume enviado aos aterros sanitários."
+                             onerror="this.onerror=null;this.src='https://placehold.co/1000x600/334155/ffffff?text=Descarte+Inadequado';"
+                             class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-amber-500 text-slate-950 text-xs font-extrabold uppercase">
+                            Problema Identificado
+                        </span>
+                        <h3 class="absolute bottom-4 left-6 right-6 font-display text-2xl font-bold text-white">
+                            Descarte misturado e desperdício de recursos
+                        </h3>
+                    </div>
+
+                    <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Grandes empresas produzem diariamente alto volume de resíduos. Quando descartados de forma incorreta ou misturados, perdem valor de reaproveitamento e sobrecarregam os aterros sanitários.
+                        </p>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">✕</span>
+                                <span>Descarte incorreto e contaminação de materiais recicláveis.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">✕</span>
+                                <span>Falta de separação estruturada na origem corporativa.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">✕</span>
+                                <span>Desperdício de matérias-primas e aumento de lixo nos aterros sanitários.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2: Nossa Solução (com foto de triagem organizada e sustentável) -->
+                <div class="reveal bg-[#143627] text-white rounded-3xl overflow-hidden border border-[#1e563c] shadow-xl flex flex-col group">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1604187351574-c75ca79f5807?auto=format&fit=crop&w=1000&q=80"
+                             alt="Triagem organizada e reciclagem sustentável EcoViva"
+                             data-caption="Nossa Solução: Triagem organizada, coleta seletiva e encaminhamento para reciclagem."
+                             onerror="this.onerror=null;this.src='https://placehold.co/1000x600/1e563c/ffffff?text=Solucao+EcoViva';"
+                             class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#143627] via-[#143627]/30 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-[#2ecc71] text-[#143627] text-xs font-extrabold uppercase">
+                            Nossa Solução
+                        </span>
+                        <h3 class="absolute bottom-4 left-6 right-6 font-display text-2xl font-bold text-white">
+                            Gestão terceirizada organizada de ponta a ponta
+                        </h3>
+                    </div>
+
+                    <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
+                        <p class="text-[#eaf4ee]/90 text-sm sm:text-base leading-relaxed">
+                            A <strong>EcoViva</strong> organiza todo o fluxo de coleta, triagem e encaminhamento dos resíduos, reduzindo impactos ambientais e gerando valor econômico e social.
+                        </p>
+                        <ul class="space-y-3 text-sm text-[#eaf4ee]">
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-[#2ecc71] text-[#143627] flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">✓</span>
+                                <span>Coleta programada e transporte dedicado até nossa unidade.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-[#2ecc71] text-[#143627] flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">✓</span>
+                                <span>Classificação rigorosa entre papel, plástico, vidro, metal e rejeitos.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-5 h-5 rounded-full bg-[#2ecc71] text-[#143627] flex items-center justify-center shrink-0 font-bold text-xs mt-0.5">✓</span>
+                                <span>Redução drástica do envio a aterros e fortalecimento da economia circular.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= NOSSOS SERVIÇOS (6 CARDS COM FOTOGRAFIAS INDIVIDUAIS NO TOPO) ================= -->
+    <section id="servicos" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+                <span class="text-[#1e563c] font-bold text-sm uppercase tracking-wider">Portfólio Completo</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#143627] mt-2">
+                    Nossos Serviços Especializados
+                </h2>
+                <p class="mt-4 text-slate-600 text-lg">
+                    Cada etapa da operação EcoViva é executada com rigor técnico, segurança e compromisso ambiental.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Serviço 1: Coleta de Resíduos -->
+                <div class="reveal group bg-white rounded-3xl overflow-hidden border border-[#eaf4ee] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1595278069441-2cf29f8005a4?auto=format&fit=crop&w=1000&q=80"
+                             alt="Coleta de resíduos nas empresas contratantes"
+                             data-caption="Serviço 01: Coleta programada de resíduos nas empresas contratantes."
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x500/1e563c/ffffff?text=Coleta+de+Residuos';"
+                             class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                        <span class="absolute top-3 right-3 bg-[#143627]/85 text-[#2ecc71] text-xs font-extrabold px-3 py-1 rounded-full">01</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-[#143627] mb-2">Coleta de Resíduos nas Empresas</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Retirada programada diretamente em indústrias, centros comerciais e grandes estabelecimentos, sem interferir na rotina operacional.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Serviço 2: Transporte Especializado -->
+                <div class="reveal group bg-white rounded-3xl overflow-hidden border border-[#eaf4ee] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1000&q=80"
+                             alt="Transporte adequado e seguro dos materiais"
+                             data-caption="Serviço 02: Transporte adequado e rastreado dos materiais até nossa unidade."
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x500/143627/ffffff?text=Transporte+Especializado';"
+                             class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                        <span class="absolute top-3 right-3 bg-[#143627]/85 text-[#2ecc71] text-xs font-extrabold px-3 py-1 rounded-full">02</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-[#143627] mb-2">Transporte Adequado dos Materiais</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Frota preparada para o deslocamento seguro e ambientalmente licenciado dos resíduos até nossa central de triagem.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Serviço 3: Triagem e Classificação -->
+                <div class="reveal group bg-white rounded-3xl overflow-hidden border border-[#eaf4ee] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1000&q=80"
+                             alt="Triagem e classificação técnica dos resíduos"
+                             data-caption="Serviço 03: Triagem e classificação detalhada dos resíduos na unidade EcoViva."
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x500/1e563c/ffffff?text=Triagem+e+Classificacao';"
+                             class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                        <span class="absolute top-3 right-3 bg-[#143627]/85 text-[#2ecc71] text-xs font-extrabold px-3 py-1 rounded-full">03</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-[#143627] mb-2">Triagem e Classificação Técnica</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Análise e seleção criteriosa em nossa unidade para identificar o potencial de reciclagem de cada lote recebido.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Serviço 4: Separação de Papel, Plástico, Vidro e Metal -->
+                <div class="reveal group bg-white rounded-3xl overflow-hidden border border-[#eaf4ee] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1591193686104-fddba4d0e4d8?auto=format&fit=crop&w=1000&q=80"
+                             alt="Separação de papel, plástico, vidro e metal"
+                             data-caption="Serviço 04: Separação por categoria: papel, plástico, vidro e metal."
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x500/143627/ffffff?text=Separacao+de+Materiais';"
+                             class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                        <span class="absolute top-3 right-3 bg-[#143627]/85 text-[#2ecc71] text-xs font-extrabold px-3 py-1 rounded-full">04</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-[#143627] mb-2">Separação de Papel, Plástico, Vidro e Metal</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Segregação limpa por categoria de material, garantindo alta pureza para reintrodução nas cadeias industriais.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Serviço 5: Encaminhamento para Reciclagem -->
+                <div class="reveal group bg-white rounded-3xl overflow-hidden border border-[#eaf4ee] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1503596476-1c12a8ba09a9?auto=format&fit=crop&w=1000&q=80"
+                             alt="Encaminhamento de materiais para reciclagem e reaproveitamento"
+                             data-caption="Serviço 05: Encaminhamento dos materiais triados para reciclagem e cooperativas."
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x500/1e563c/ffffff?text=Reciclagem';"
+                             class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                        <span class="absolute top-3 right-3 bg-[#143627]/85 text-[#2ecc71] text-xs font-extrabold px-3 py-1 rounded-full">05</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-[#143627] mb-2">Encaminhamento para Reciclagem</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Destinação direta dos recicláveis para indústrias de beneficiamento e cooperativas parceiras, gerando novos produtos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Serviço 6: Destinação Ambientalmente Adequada -->
+                <div class="reveal group bg-white rounded-3xl overflow-hidden border border-[#eaf4ee] shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80"
+                             alt="Destinação ambientalmente adequada dos rejeitos"
+                             data-caption="Serviço 06: Destinação final ambientalmente adequada e segura para rejeitos."
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x500/143627/ffffff?text=Destinacao+Adequada';"
+                             class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                        <span class="absolute top-3 right-3 bg-[#143627]/85 text-[#2ecc71] text-xs font-extrabold px-3 py-1 rounded-full">06</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-xl font-bold text-[#143627] mb-2">Destinação Ambientalmente Adequada</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Os rejeitos não recicláveis recebem tratamento e disposição final licenciada, protegendo o solo, as águas e o meio ambiente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SUSTENTABILIDADE & ECONOMIA CIRCULAR (3 PILARES COM FOTOS REAIS) ================= -->
+    <section id="sustentabilidade" class="py-20 lg:py-28 bg-[#eaf4ee]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16 reveal">
+                <span class="text-[#1e563c] font-bold text-sm uppercase tracking-wider">Conceito Central</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#143627] mt-2">
+                    Sustentabilidade & Economia Circular
+                </h2>
+                <p class="mt-4 text-slate-700 text-lg leading-relaxed">
+                    Utilizamos os recursos naturais de forma responsável para atender ao presente sem comprometer as futuras gerações, prolongando a vida útil dos materiais por meio da <strong>economia circular</strong>.
+                </p>
+            </div>
+
+            <!-- 3 Pilares com Fotografias Reais -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Pilar Ambiental -->
+                <div class="reveal bg-white rounded-3xl overflow-hidden shadow-md border border-white group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=1000&q=80"
+                             alt="Folhas verdes frescas representando o pilar ambiental"
+                             data-caption="Pilar Ambiental: Redução do descarte inadequado e incentivo contínuo à reciclagem."
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e563c/ffffff?text=Pilar+Ambiental';"
+                             class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#143627]/80 to-transparent"></div>
+                        <span class="absolute bottom-4 left-5 font-display text-xl font-extrabold text-white">Pilar Ambiental</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Reduzimos o descarte inadequado, evitamos a sobrecarga dos aterros sanitários e incentivamos a reciclagem em larga escala.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pilar Social -->
+                <div class="reveal bg-white rounded-3xl overflow-hidden shadow-md border border-white group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1000&q=80"
+                             alt="Trabalho colaborativo e impacto social na comunidade"
+                             data-caption="Pilar Social: Conscientização ambiental e geração de empregos e renda."
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x600/143627/ffffff?text=Pilar+Social';"
+                             class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#143627]/80 to-transparent"></div>
+                        <span class="absolute bottom-4 left-5 font-display text-xl font-extrabold text-white">Pilar Social</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Contribuímos para a conscientização ambiental nas empresas e fortalecemos a geração de empregos e renda junto a cooperativas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pilar Econômico -->
+                <div class="reveal bg-white rounded-3xl overflow-hidden shadow-md border border-white group">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1000&q=80"
+                             alt="Indústria sustentável e eficiência econômica"
+                             data-caption="Pilar Econômico: Reaproveitamento de materiais e redução de desperdícios."
+                             onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e563c/ffffff?text=Pilar+Economico';"
+                             class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#143627]/80 to-transparent"></div>
+                        <span class="absolute bottom-4 left-5 font-display text-xl font-extrabold text-white">Pilar Econômico</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Possibilitamos o reaproveitamento de matérias-primas valiosas e a redução direta de desperdícios nas operações corporativas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= COMO FUNCIONA NOSSO PROCESSO (LINHA DO TEMPO INTERATIVA + TODAS AS 5 IMAGENS) ================= -->
+    <section id="processo" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+                <span class="text-[#1e563c] font-bold text-sm uppercase tracking-wider">Passo a Passo Operacional</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#143627] mt-2">
+                    Como Funciona o Trabalho da EcoViva
+                </h2>
+                <p class="mt-4 text-slate-600 text-lg">
+                    Clique em qualquer uma das 5 etapas abaixo para explorar o painel interativo ou visualize o fluxo completo.
+                </p>
+            </div>
+
+            <!-- Botões Interativos das 5 Etapas -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-8 reveal" id="process-tabs">
+                <button type="button" data-step="0" class="process-tab active-tab p-4 rounded-2xl border-2 border-[#143627] bg-[#143627] text-white text-left transition-all shadow-md">
+                    <span class="block text-xs font-extrabold text-[#2ecc71] uppercase">Etapa 01</span>
+                    <span class="font-display font-bold text-sm sm:text-base">Coleta</span>
+                </button>
+                <button type="button" data-step="1" class="process-tab p-4 rounded-2xl border-2 border-[#eaf4ee] bg-[#eaf4ee]/60 hover:border-[#1e563c] text-[#143627] text-left transition-all">
+                    <span class="block text-xs font-extrabold text-[#1e563c] uppercase">Etapa 02</span>
+                    <span class="font-display font-bold text-sm sm:text-base">Transporte</span>
+                </button>
+                <button type="button" data-step="2" class="process-tab p-4 rounded-2xl border-2 border-[#eaf4ee] bg-[#eaf4ee]/60 hover:border-[#1e563c] text-[#143627] text-left transition-all">
+                    <span class="block text-xs font-extrabold text-[#1e563c] uppercase">Etapa 03</span>
+                    <span class="font-display font-bold text-sm sm:text-base">Triagem</span>
+                </button>
+                <button type="button" data-step="3" class="process-tab p-4 rounded-2xl border-2 border-[#eaf4ee] bg-[#eaf4ee]/60 hover:border-[#1e563c] text-[#143627] text-left transition-all">
+                    <span class="block text-xs font-extrabold text-[#1e563c] uppercase">Etapa 04</span>
+                    <span class="font-display font-bold text-sm sm:text-base">Reciclagem</span>
+                </button>
+                <button type="button" data-step="4" class="process-tab col-span-2 sm:col-span-1 p-4 rounded-2xl border-2 border-[#eaf4ee] bg-[#eaf4ee]/60 hover:border-[#1e563c] text-[#143627] text-left transition-all">
+                    <span class="block text-xs font-extrabold text-[#1e563c] uppercase">Etapa 05</span>
+                    <span class="font-display font-bold text-sm sm:text-base">Destinação Final</span>
+                </button>
+            </div>
+
+            <!-- Painel Visual Interativo em Destaque -->
+            <div class="reveal bg-[#eaf4ee]/70 border border-[#eaf4ee] rounded-3xl overflow-hidden shadow-lg mb-12">
+                <div class="grid lg:grid-cols-12 items-center">
+                    <div class="lg:col-span-6 h-72 sm:h-96 overflow-hidden relative group">
+                        <img id="process-main-img"
+                             src="https://images.unsplash.com/photo-1595278069441-2cf29f8005a4?auto=format&fit=crop&w=1000&q=80"
+                             alt="Etapa do processo EcoViva"
+                             data-caption="Etapa 01 - Coleta: Retiramos os resíduos diretamente nas empresas contratantes."
+                             onerror="this.onerror=null;this.src='https://placehold.co/1000x700/143627/eaf4ee?text=Processo+EcoViva';"
+                             class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                        <span id="process-badge" class="absolute top-5 left-5 px-4 py-1.5 rounded-full bg-[#143627] text-[#2ecc71] text-xs font-extrabold uppercase shadow">
+                            Etapa 01 de 05
+                        </span>
+                    </div>
+                    <div class="lg:col-span-6 p-8 sm:p-12 space-y-5">
+                        <h3 id="process-title" class="font-display text-2xl sm:text-3xl font-extrabold text-[#143627]">
+                            1. Coleta nas Empresas Contratantes
+                        </h3>
+                        <p id="process-desc" class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                            Retiramos os resíduos diretamente nas empresas contratantes, indústrias e centros comerciais com agendamento pontual e equipamentos adequados para cada volume gerado.
+                        </p>
+                        <div id="process-highlight" class="p-4 rounded-2xl bg-white border border-[#eaf4ee] text-sm font-medium text-[#1e563c]">
+                            ✔ Atendimento dedicado para grandes geradores de resíduos sólidos.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mini-cards mostrando todas as 5 etapas e suas imagens simultaneamente -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 reveal">
+                <div onclick="selectProcessStep(0)" class="cursor-pointer bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-[#2ecc71] shadow-sm transition-all group">
+                    <img src="https://images.unsplash.com/photo-1595278069441-2cf29f8005a4?auto=format&fit=crop&w=600&q=80" alt="Coleta" class="w-full h-28 object-cover zoom-img">
+                    <div class="p-3.5">
+                        <span class="text-[11px] font-bold text-[#1e563c]">01. COLETA</span>
+                        <p class="text-xs text-slate-600 mt-1">Retirada direta nas empresas contratantes.</p>
+                    </div>
+                </div>
+                <div onclick="selectProcessStep(1)" class="cursor-pointer bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-[#2ecc71] shadow-sm transition-all group">
+                    <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=600&q=80" alt="Transporte" class="w-full h-28 object-cover zoom-img">
+                    <div class="p-3.5">
+                        <span class="text-[11px] font-bold text-[#1e563c]">02. TRANSPORTE</span>
+                        <p class="text-xs text-slate-600 mt-1">Deslocamento seguro até nossa unidade.</p>
+                    </div>
+                </div>
+                <div onclick="selectProcessStep(2)" class="cursor-pointer bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-[#2ecc71] shadow-sm transition-all group">
+                    <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=600&q=80" alt="Triagem e Separação" class="w-full h-28 object-cover zoom-img">
+                    <div class="p-3.5">
+                        <span class="text-[11px] font-bold text-[#1e563c]">03. TRIAGEM</span>
+                        <p class="text-xs text-slate-600 mt-1">Papel, plástico, vidro, metal e rejeitos.</p>
+                    </div>
+                </div>
+                <div onclick="selectProcessStep(3)" class="cursor-pointer bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-[#2ecc71] shadow-sm transition-all group">
+                    <img src="https://images.unsplash.com/photo-1503596476-1c12a8ba09a9?auto=format&fit=crop&w=600&q=80" alt="Reciclagem" class="w-full h-28 object-cover zoom-img">
+                    <div class="p-3.5">
+                        <span class="text-[11px] font-bold text-[#1e563c]">04. RECICLAGEM</span>
+                        <p class="text-xs text-slate-600 mt-1">Envio para processamento e cooperativas.</p>
+                    </div>
+                </div>
+                <div onclick="selectProcessStep(4)" class="cursor-pointer bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-[#2ecc71] shadow-sm transition-all group">
+                    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80" alt="Destinação Final" class="w-full h-28 object-cover zoom-img">
+                    <div class="p-3.5">
+                        <span class="text-[11px] font-bold text-[#1e563c]">05. DESTINAÇÃO</span>
+                        <p class="text-xs text-slate-600 mt-1">Disposição ambientalmente adequada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PROJETO EM DESTAQUE: GRAMACHO SUSTENTÁVEL ================= -->
+    <section id="gramacho" class="py-20 lg:py-28 bg-gradient-to-br from-[#143627] via-[#1e563c] to-[#143627] text-white relative overflow-hidden">
+        <!-- Detalhes de fundo -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-[#2ecc71]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-white text-slate-800 rounded-[2rem] overflow-hidden shadow-2xl border border-[#2ecc71]/30 reveal">
+                <div class="grid lg:grid-cols-12 items-stretch">
+                    <!-- Conteúdo Textual Exato do Projeto Gramacho Sustentável -->
+                    <div class="lg:col-span-7 p-8 sm:p-12 lg:p-14 flex flex-col justify-center space-y-6">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="px-3.5 py-1.5 rounded-full bg-[#143627] text-[#2ecc71] text-xs font-extrabold uppercase tracking-wider">
+                                Projeto Socioambiental em Destaque
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-[#eaf4ee] text-[#1e563c] text-xs font-bold">
+                                Jardim Gramacho • RJ
+                            </span>
+                        </div>
+
+                        <div>
+                            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1e563c] tracking-tight">
+                                Projeto Gramacho Sustentável
+                            </h2>
+                            <p class="font-display text-lg sm:text-xl font-bold text-[#143627] mt-2">
+                                Resíduos que geram oportunidades
+                            </p>
+                            <div class="w-28 h-1.5 bg-[#1e563c] rounded-full mt-4"></div>
+                        </div>
+
+                        <p class="text-lg sm:text-xl font-medium italic text-[#143627] leading-relaxed">
+                            A EcoViva propõe conectar sua atividade de coleta e triagem de resíduos com cooperativas e trabalhadores de Jardim Gramacho.
+                        </p>
+
+                        <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                            Por meio do <strong>Projeto Gramacho Sustentável</strong>, queremos encaminhar materiais recicláveis coletados nas grandes empresas para parcerias com cooperativas locais, incentivando a reciclagem, o reaproveitamento e a criação de novos produtos.
+                        </p>
+
+                        <div class="grid sm:grid-cols-3 gap-4 pt-2">
+                            <div class="p-4 rounded-2xl bg-[#eaf4ee] border border-[#2ecc71]/30">
+                                <span class="font-display font-extrabold text-[#143627] text-sm block">Cooperativas Locais</span>
+                                <span class="text-xs text-slate-600 mt-1 block">Parceria direta com trabalhadores de Jardim Gramacho.</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-[#eaf4ee] border border-[#2ecc71]/30">
+                                <span class="font-display font-extrabold text-[#143627] text-sm block">Reaproveitamento</span>
+                                <span class="text-xs text-slate-600 mt-1 block">Fluxo contínuo de recicláveis triados de grandes empresas.</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-[#eaf4ee] border border-[#2ecc71]/30">
+                                <span class="font-display font-extrabold text-[#143627] text-sm block">Novos Produtos</span>
+                                <span class="text-xs text-slate-600 mt-1 block">Estímulo à transformação criativa e geração de renda.</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <a href="#contato" class="inline-flex items-center gap-2 bg-[#1e563c] hover:bg-[#143627] text-white font-bold px-7 py-4 rounded-2xl shadow-lg transition-all">
+                                Conectar Minha Empresa ao Projeto
+                                <svg class="w-5 h-5 text-[#2ecc71]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-3.75 3.75M21 12H3" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Coluna Fotográfica de Alto Impacto Visual (Cooperativa + Folhas Verdes) -->
+                    <div class="lg:col-span-5 relative min-h-[380px] flex flex-col justify-between overflow-hidden group">
+                        <img src="https://images.unsplash.com/photo-1528323273322-d81458248d40?auto=format&fit=crop&w=1000&q=80"
+                             alt="Cooperativa e trabalho sustentável com reciclagem e folhas verdes"
+                             data-caption="Projeto Gramacho Sustentável: Conectando grandes empresas às cooperativas e trabalhadores de Jardim Gramacho."
+                             onerror="this.onerror=null;this.src='https://placehold.co/900x1000/1e563c/eaf4ee?text=Projeto+Gramacho+Sustentavel';"
+                             class="lightbox-trigger cursor-pointer absolute inset-0 w-full h-full object-cover zoom-img">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#143627]/95 via-[#143627]/35 to-transparent pointer-events-none"></div>
+
+                        <div class="relative z-10 p-6 flex justify-end">
+                            <span class="bg-white/95 text-[#143627] text-xs font-extrabold px-4 py-2 rounded-full shadow-md flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-[#2ecc71]"></span>
+                                Economia Solidária & ESG
+                            </span>
+                        </div>
+
+                        <div class="relative z-10 p-8 text-white space-y-3">
+                            <p class="font-display text-xl font-bold">
+                                Inclusão produtiva e valorização humana
+                            </p>
+                            <p class="text-sm text-[#eaf4ee]/90 leading-relaxed">
+                                Cada tonelada encaminhada fortalece a renda local, reduz o descarte irregular e transforma resíduos corporativos em dignidade e novos produtos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= GALERIA VISUAL: TRANSFORMANDO RESÍDUOS EM NOVOS COMEÇOS ================= -->
+    <section id="galeria" class="py-20 lg:py-28 bg-[#eaf4ee]/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-14 reveal">
+                <span class="text-[#1e563c] font-bold text-sm uppercase tracking-wider">Mosaico Fotográfico</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#143627] mt-2">
+                    Transformando Resíduos em Novos Começos
+                </h2>
+                <p class="mt-4 text-slate-600 text-lg">
+                    Clique em qualquer fotografia para ampliar e conhecer o ciclo de reaproveitamento de papel, plástico, vidro e metal.
+                </p>
+            </div>
+
+            <!-- Mosaico Fotográfico Assimétrico -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+                <!-- Foto 1: Papel e Papelão -->
+                <div class="lg:col-span-2 lg:row-span-2 relative rounded-3xl overflow-hidden shadow-md group h-80 lg:h-auto">
+                    <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=1000&q=80"
+                         alt="Fardos de papel e papelão organizados para reciclagem"
+                         data-caption="Papel e Papelão: Prensagem e encaminhamento para indústrias papeleiras, poupando milhares de árvores."
+                         onerror="this.onerror=null;this.src='https://placehold.co/1000x900/1e563c/ffffff?text=Reciclagem+de+Papel';"
+                         class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#143627]/90 via-transparent to-transparent pointer-events-none"></div>
+                    <div class="absolute bottom-5 left-6 right-6 text-white pointer-events-none">
+                        <span class="px-3 py-1 rounded-full bg-[#2ecc71] text-[#143627] text-xs font-extrabold uppercase">Papel & Papelão</span>
+                        <h3 class="font-display text-xl font-bold mt-2">Reaproveitamento de fibras celulósicas</h3>
+                    </div>
+                </div>
+
+                <!-- Foto 2: Plástico -->
+                <div class="relative rounded-3xl overflow-hidden shadow-md group h-64">
+                    <img src="https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=1000&q=80"
+                         alt="Plásticos separados para reciclagem industrial"
+                         data-caption="Plástico: Classificação por polímero para transformação em novas embalagens e produtos."
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/143627/ffffff?text=Reciclagem+de+Plastico';"
+                         class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#143627]/85 via-transparent to-transparent pointer-events-none"></div>
+                    <div class="absolute bottom-4 left-5 text-white pointer-events-none">
+                        <span class="text-xs font-extrabold text-[#2ecc71] uppercase">Plástico</span>
+                        <h4 class="font-display font-bold text-base">Polímeros reciclados</h4>
+                    </div>
+                </div>
+
+                <!-- Foto 3: Vidro -->
+                <div class="relative rounded-3xl overflow-hidden shadow-md group h-64">
+                    <img src="https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=1000&q=80"
+                         alt="Garrafas e embalagens de vidro separadas para reciclagem"
+                         data-caption="Vidro: Material 100% reciclável infinitas vezes sem perda de qualidade."
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e563c/ffffff?text=Reciclagem+de+Vidro';"
+                         class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#143627]/85 via-transparent to-transparent pointer-events-none"></div>
+                    <div class="absolute bottom-4 left-5 text-white pointer-events-none">
+                        <span class="text-xs font-extrabold text-[#2ecc71] uppercase">Vidro</span>
+                        <h4 class="font-display font-bold text-base">Ciclo infinito de reuso</h4>
+                    </div>
+                </div>
+
+                <!-- Foto 4: Metal -->
+                <div class="relative rounded-3xl overflow-hidden shadow-md group h-64">
+                    <img src="https://images.unsplash.com/photo-1530587191325-3db32d826c18?auto=format&fit=crop&w=1000&q=80"
+                         alt="Metais e alumínio compactados para reciclagem"
+                         data-caption="Metal e Alumínio: Alta eficiência energética na fundição e reaproveitamento industrial."
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/143627/ffffff?text=Reciclagem+de+Metal';"
+                         class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#143627]/85 via-transparent to-transparent pointer-events-none"></div>
+                    <div class="absolute bottom-4 left-5 text-white pointer-events-none">
+                        <span class="text-xs font-extrabold text-[#2ecc71] uppercase">Metal</span>
+                        <h4 class="font-display font-bold text-base">Economia de energia</h4>
+                    </div>
+                </div>
+
+                <!-- Foto 5: Natureza Preservada -->
+                <div class="relative rounded-3xl overflow-hidden shadow-md group h-64">
+                    <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1000&q=80"
+                         alt="Natureza preservada e futuro sustentável"
+                         data-caption="Futuro Verde: O que seria lixo pode se transformar em um novo começo."
+                         onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e563c/ffffff?text=Futuro+Sustentavel';"
+                         class="lightbox-trigger cursor-pointer w-full h-full object-cover zoom-img">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#143627]/85 via-transparent to-transparent pointer-events-none"></div>
+                    <div class="absolute bottom-4 left-5 text-white pointer-events-none">
+                        <span class="text-xs font-extrabold text-[#2ecc71] uppercase">Impacto Positivo</span>
+                        <h4 class="font-display font-bold text-base">Preservação ambiental</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTATO & SOLICITAÇÃO DE ORÇAMENTO ================= -->
+    <section id="contato" class="py-20 lg:py-28 bg-white border-t border-[#eaf4ee]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <!-- Coluna de Informações -->
+                <div class="lg:col-span-5 space-y-6 reveal">
+                    <span class="text-[#1e563c] font-bold text-sm uppercase tracking-wider">Fale Conosco</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#143627]">
+                        Solicite um diagnóstico de gestão de resíduos
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Nosso objetivo principal é <strong>transformar resíduos em oportunidades de reaproveitamento</strong>, ajudando grandes empresas a terem uma gestão mais responsável, eficiente e sustentável.
+                    </p>
+
+                    <div class="rounded-3xl overflow-hidden shadow-md border border-[#eaf4ee] group">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80"
+                             alt="Consultoria ambiental EcoViva"
+                             class="w-full h-48 object-cover zoom-img">
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-2xl bg-[#eaf4ee] flex items-center gap-3.5">
+                            <span class="w-10 h-10 rounded-xl bg-[#143627] text-[#2ecc71] flex items-center justify-center font-bold shrink-0">🏢</span>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-[#1e563c]">Atendimento Corporativo</p>
+                                <p class="text-sm font-bold text-[#143627]">Indústrias, Centros Comerciais e Grandes Empresas</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-[#eaf4ee] flex items-center gap-3.5">
+                            <span class="w-10 h-10 rounded-xl bg-[#143627] text-[#2ecc71] flex items-center justify-center font-bold shrink-0">✉️</span>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-[#1e563c]">E-mail Comercial</p>
+                                <p class="text-sm font-bold text-[#143627]">contato@ecovivasustentabilidade.com.br</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário de Orçamento -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="bg-[#eaf4ee]/50 border border-[#eaf4ee] rounded-3xl p-7 sm:p-10 shadow-lg">
+                        <h3 class="font-display text-2xl font-bold text-[#143627] mb-2">Solicitar Orçamento / Coleta</h3>
+                        <p class="text-sm text-slate-600 mb-6">Preencha os dados da sua empresa para receber uma proposta personalizada.</p>
+
+                        <form id="quote-form" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="empresa" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Empresa *</label>
+                                    <input type="text" id="empresa" required placeholder="Nome da empresa ou indústria"
+                                        class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 focus:border-[#1e563c] focus:ring-2 focus:ring-[#2ecc71]/30 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="responsavel" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Responsável *</label>
+                                    <input type="text" id="responsavel" required placeholder="Seu nome completo"
+                                        class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 focus:border-[#1e563c] focus:ring-2 focus:ring-[#2ecc71]/30 outline-none text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">E-mail Corporativo *</label>
+                                    <input type="email" id="email" required placeholder="voce@empresa.com.br"
+                                        class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 focus:border-[#1e563c] focus:ring-2 focus:ring-[#2ecc71]/30 outline-none text-sm">
+                                </div>
+                                <div>
+                                    <label for="porte" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Segmento</label>
+                                    <select id="porte"
+                                        class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 focus:border-[#1e563c] focus:ring-2 focus:ring-[#2ecc71]/30 outline-none text-sm">
+                                        <option value="Indústria">Indústria</option>
+                                        <option value="Centro Comercial">Centro Comercial</option>
+                                        <option value="Grande Empresa">Grande Empresa</option>
+                                        <option value="Estabelecimento de Grande Porte">Estabelecimento de Grande Porte</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Materiais para Coleta e Triagem</span>
+                                <div class="flex flex-wrap gap-2.5">
+                                    <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium">
+                                        <input type="checkbox" checked class="accent-[#1e563c]"> Papel / Papelão
+                                    </label>
+                                    <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium">
+                                        <input type="checkbox" checked class="accent-[#1e563c]"> Plástico
+                                    </label>
+                                    <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium">
+                                        <input type="checkbox" class="accent-[#1e563c]"> Vidro
+                                    </label>
+                                    <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium">
+                                        <input type="checkbox" class="accent-[#1e563c]"> Metal
+                                    </label>
+                                    <label class="cursor-pointer inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#143627] text-white text-xs font-semibold">
+                                        <input type="checkbox" checked class="accent-[#2ecc71]"> Apoio ao Projeto Gramacho
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="mensagem" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Observações</label>
+                                <textarea id="mensagem" rows="3" placeholder="Informe volume estimado ou periodicidade desejada..."
+                                    class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 focus:border-[#1e563c] focus:ring-2 focus:ring-[#2ecc71]/30 outline-none text-sm"></textarea>
+                            </div>
+
+                            <button type="submit"
+                                class="w-full bg-[#143627] hover:bg-[#1e563c] text-white font-bold py-4 px-6 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                                Enviar Solicitação
+                                <svg class="w-5 h-5 text-[#2ecc71]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                                </svg>
+                            </button>
+                        </form>
+
+                        <!-- Feedback de Sucesso (sem alert) -->
+                        <div id="form-feedback" class="hidden mt-6 p-5 rounded-2xl bg-[#143627] text-white">
+                            <div class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-full bg-[#2ecc71] text-[#143627] flex items-center justify-center font-extrabold shrink-0">✓</span>
+                                <div>
+                                    <h4 class="font-display font-bold text-base text-[#2ecc71]">Solicitação registrada com sucesso!</h4>
+                                    <p id="feedback-text" class="text-sm text-[#eaf4ee] mt-1"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= RODAPÉ COMPLETO ================= -->
+    <footer class="bg-[#143627] text-[#eaf4ee] pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <div class="md:col-span-6 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-[#2ecc71] flex items-center justify-center text-[#143627]">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2l4 -4" />
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-2xl text-white">Eco<span class="text-[#2ecc71]">Viva</span> Sustentabilidade</span>
+                    </div>
+                    <p class="text-[#eaf4ee]/80 text-sm leading-relaxed max-w-md">
+                        Gestão e destinação terceirizada de resíduos sólidos para grandes empresas, indústrias e centros comerciais.
+                    </p>
+                    <p class="font-display text-[#2ecc71] font-bold italic text-base pt-1">
+                        “O que seria lixo pode se transformar em um novo começo.”
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Seções</h4>
+                    <ul class="space-y-2 text-sm text-[#eaf4ee]/80">
+                        <li><a href="#quem-somos" class="hover:text-[#2ecc71] transition-colors">Quem Somos</a></li>
+                        <li><a href="#servicos" class="hover:text-[#2ecc71] transition-colors">Nossos Serviços</a></li>
+                        <li><a href="#sustentabilidade" class="hover:text-[#2ecc71] transition-colors">Sustentabilidade</a></li>
+                        <li><a href="#processo" class="hover:text-[#2ecc71] transition-colors">Nosso Processo</a></li>
+                        <li><a href="#gramacho" class="hover:text-[#2ecc71] transition-colors">Projeto Gramacho</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Materiais Geridos</h4>
+                    <ul class="space-y-2 text-sm text-[#eaf4ee]/80">
+                        <li>Papel e Papelão</li>
+                        <li>Plásticos Diversos</li>
+                        <li>Vidros e Embalagens</li>
+                        <li>Metais Ferrosos e Não Ferrosos</li>
+                        <li>Destinação Segura de Rejeitos</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#eaf4ee]/60">
+                <p>© 2026 EcoViva Sustentabilidade. Todos os direitos reservados.</p>
+                <p>Economia Circular • Projeto Gramacho Sustentável</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODAL LIGHTBOX PARA AMPLIAR IMAGENS ================= -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <button id="lightbox-close" aria-label="Fechar imagem" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-xl font-bold transition-colors">
+            ✕
+        </button>
+        <div class="max-w-4xl w-full bg-[#143627] rounded-3xl overflow-hidden shadow-2xl border border-white/15">
+            <img id="lightbox-img" src="" alt="Imagem ampliada" class="w-full max-h-[75vh] object-contain bg-black">
+            <div class="p-5 text-white flex items-center justify-between gap-4">
+                <p id="lightbox-caption" class="text-sm sm:text-base font-medium text-[#eaf4ee]"></p>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#2ecc71] shrink-0">EcoViva</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPTS INTERATIVOS ================= -->
+    <script>
+        // 1. Menu Mobile
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            iconOpen.classList.toggle('hidden', isHidden);
+            iconClose.classList.toggle('hidden', !isHidden);
+        }
+
+        mobileBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', () => {
+            if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+        }));
+
+        // 2. Painel Interativo das 5 Etapas do Processo (com fotos diferentes para cada etapa)
+        const processSteps = [
+            {
+                badge: 'Etapa 01 de 05',
+                title: '1. Coleta nas Empresas Contratantes',
+                desc: 'Retiramos os resíduos diretamente nas empresas contratantes, indústrias e centros comerciais com agendamento pontual e equipamentos adequados para cada volume gerado.',
+                highlight: '✔ Atendimento dedicado para grandes geradores de resíduos sólidos.',
+                img: 'https://images.unsplash.com/photo-1595278069441-2cf29f8005a4?auto=format&fit=crop&w=1000&q=80',
+                caption: 'Etapa 01 - Coleta: Retirada programada diretamente nas empresas contratantes.'
+            },
+            {
+                badge: 'Etapa 02 de 05',
+                title: '2. Transporte Especializado até Nossa Unidade',
+                desc: 'Levamos os materiais coletados com segurança, rastreabilidade e total conformidade ambiental até nossa central de triagem e beneficiamento.',
+                highlight: '✔ Logística segura evitando contaminações e impactos urbanos.',
+                img: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1000&q=80',
+                caption: 'Etapa 02 - Transporte: Deslocamento seguro até nossa unidade de triagem.'
+            },
+            {
+                badge: 'Etapa 03 de 05',
+                title: '3. Triagem e Separação Técnica',
+                desc: 'Identificamos e separamos criteriosamente os resíduos por categoria: papel, plástico, vidro, metal e rejeitos, maximizando o índice de aproveitamento.',
+                highlight: '✔ Classificação por tipologia e grau de pureza para valorização do material.',
+                img: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1000&q=80',
+                caption: 'Etapa 03 - Triagem: Separação de papel, plástico, vidro, metal e rejeitos.'
+            },
+            {
+                badge: 'Etapa 04 de 05',
+                title: '4. Encaminhamento para Reciclagem',
+                desc: 'Os materiais recicláveis são enviados para indústrias responsáveis pelo processamento e também para cooperativas locais do Projeto Gramacho Sustentável.',
+                highlight: '✔ Economia circular ativa e geração de renda em Jardim Gramacho.',
+                img: 'https://images.unsplash.com/photo-1503596476-1c12a8ba09a9?auto=format&fit=crop&w=1000&q=80',
+                caption: 'Etapa 04 - Reciclagem: Envio para indústrias de processamento e cooperativas parceiras.'
+            },
+            {
+                badge: 'Etapa 05 de 05',
+                title: '5. Destinação Final Ambientalmente Adequada',
+                desc: 'Os rejeitos que não podem ser reciclados são encaminhados para destinação final ambientalmente adequada e licenciada, fechando o ciclo com responsabilidade.',
+                highlight: '✔ Conformidade legal e proteção integral ao meio ambiente.',
+                img: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=80',
+                caption: 'Etapa 05 - Destinação Final: Disposição segura e licenciada dos rejeitos.'
+            }
+        ];
+
+        const processTabs = document.querySelectorAll('.process-tab');
+        const processMainImg = document.getElementById('process-main-img');
+        const processBadge = document.getElementById('process-badge');
+        const processTitle = document.getElementById('process-title');
+        const processDesc = document.getElementById('process-desc');
+        const processHighlight = document.getElementById('process-highlight');
+
+        function selectProcessStep(index) {
+            const step = processSteps[index];
+            if (!step) return;
+
+            processTabs.forEach((tab, i) => {
+                const labelSpan = tab.querySelector('span:first-child');
+                if (i === index) {
+                    tab.className = 'process-tab active-tab p-4 rounded-2xl border-2 border-[#143627] bg-[#143627] text-white text-left transition-all shadow-md' + (i === 4 ? ' col-span-2 sm:col-span-1' : '');
+                    labelSpan.className = 'block text-xs font-extrabold text-[#2ecc71] uppercase';
+                } else {
+                    tab.className = 'process-tab p-4 rounded-2xl border-2 border-[#eaf4ee] bg-[#eaf4ee]/60 hover:border-[#1e563c] text-[#143627] text-left transition-all' + (i === 4 ? ' col-span-2 sm:col-span-1' : '');
+                    labelSpan.className = 'block text-xs font-extrabold text-[#1e563c] uppercase';
+                }
+            });
+
+            processMainImg.src = step.img;
+            processMainImg.setAttribute('data-caption', step.caption);
+            processBadge.textContent = step.badge;
+            processTitle.textContent = step.title;
+            processDesc.textContent = step.desc;
+            processHighlight.textContent = step.highlight;
+        }
+
+        processTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const idx = parseInt(tab.getAttribute('data-step'), 10);
+                selectProcessStep(idx);
+            });
+        });
+
+        // 3. Galeria Lightbox para Ampliar Qualquer Fotografia
+        const lightboxModal = document.getElementById('lightbox-modal');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const triggers = document.querySelectorAll('.lightbox-trigger');
+
+        triggers.forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightboxCaption.textContent = img.getAttribute('data-caption') || img.alt;
+                lightboxModal.classList.remove('hidden');
+            });
+        });
+
+        function closeLightbox() {
+            lightboxModal.classList.add('hidden');
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !lightboxModal.classList.contains('hidden')) closeLightbox();
+        });
+
+        // 4. Animações Suaves de Scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 5. Envio do Formulário sem alert()
+        const quoteForm = document.getElementById('quote-form');
+        const formFeedback = document.getElementById('form-feedback');
+        const feedbackText = document.getElementById('feedback-text');
+
+        quoteForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            try {
+                const empresa = document.getElementById('empresa').value.trim();
+                const responsavel = document.getElementById('responsavel').value.trim();
+                const segmento = document.getElementById('porte').value;
+
+                feedbackText.textContent = `Obrigado, ${responsavel}! Recebemos a solicitação de orçamento da empresa ${empresa} (${segmento}). Nossa equipe entrará em contato em breve.`;
+                formFeedback.classList.remove('hidden');
+                quoteForm.reset();
+                formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } catch (err) {
+                console.error(err);
+            }
+        });
+    </script>
+</body>
+</html>
+```
